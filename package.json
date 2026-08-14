@@ -1,0 +1,21 @@
+{
+  "name": "@dsh-external/dsh-web-restart",
+  "version": "0.1.0",
+  "description": "Ensure or rotate the DSH web server (detached) when this bundle is loaded in a profile",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml"
+  ],
+  "license": "MIT"
+}
