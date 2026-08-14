@@ -1,6 +1,6 @@
 - insert:
     - id: web-restart
-      name: '@dsh-external/dsh-web-restart'
+      name: '@lnsiaxe/dsh-web-restart'
       config:
         port: 3080
         mode: ensure

@@ -1,5 +1,5 @@
 {
-  "name": "@dsh-external/dsh-web-restart",
+  "name": "@lnsiaxe/dsh-web-restart",
   "version": "0.1.0",
   "description": "Ensure or rotate the DSH web server (detached) when this bundle is loaded in a profile",
   "type": "module",
@@ -17,5 +17,13 @@
     "lib",
     "cordis.patch.yml"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LnsiAxe/dsh-web-restart.git"
+  },
+  "homepage": "https://github.com/LnsiAxe/dsh-web-restart#readme",
+  "bugs": {
+    "url": "https://github.com/LnsiAxe/dsh-web-restart/issues"
+  },
   "license": "MIT"
 }

@@ -24,13 +24,19 @@ dsh 的 agent 运行在 web 服务进程**内部**。如果 agent 直接 `Stop-P
 ## 安装
 
 ```sh
-# 从 GitHub 安装（需要 git；本插件无构建脚本，无需 allowBuilds）
-dsh plugin --profile headless add github:LnsiAxe/dsh-web-restart   # 服务挂了之后，跑一次 headless 任务即可复活 web 服务
-dsh plugin --profile web add github:LnsiAxe/dsh-web-restart        # 启用 flag 触发重启
+# Install from npm (requires dsh >= 0.1.0-rc.6)
+dsh plugin --profile headless add @lnsiaxe/dsh-web-restart   # 服务挂了之后，跑一次 headless 任务即可复活 web 服务
+dsh plugin --profile web add @lnsiaxe/dsh-web-restart        # 启用 flag 触发重启
 
-# 或从本地目录安装（适合 fork 修改后自用）
-# dsh plugin --profile headless add file:<你的插件目录>
-# dsh plugin --profile web add file:<你的插件目录>
+# Restart dsh web; the plugin activates on boot
+dsh web
+```
+
+本地开发（fork 修改后自用）：
+
+```sh
+dsh plugin --profile headless add file:<你的插件目录>
+dsh plugin --profile web add file:<你的插件目录>
 ```
 
 ## 使用
@@ -49,7 +55,7 @@ dsh --profile headless "启动 web 服务"
 ```yaml
 - insert:
     - id: web-restart
-      name: '@dsh-external/dsh-web-restart'
+      name: '@lnsiaxe/dsh-web-restart'
       config:
         port: 3080        # web 服务端口
         mode: ensure      # ensure | rotate
